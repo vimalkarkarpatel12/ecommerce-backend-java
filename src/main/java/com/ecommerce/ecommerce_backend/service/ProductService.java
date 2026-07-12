@@ -5,6 +5,7 @@ import com.ecommerce.ecommerce_backend.entity.Product;
 import com.ecommerce.ecommerce_backend.mapper.ProductMapper;
 import com.ecommerce.ecommerce_backend.repository.ProductRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Page;
@@ -57,6 +58,7 @@ public class ProductService {
     }
 
     // 🔹 Get Product By ID
+    @Cacheable("products")
     public ProductDTO getProductById(Long id){
 
         Product product = productRepository.findById(id)
